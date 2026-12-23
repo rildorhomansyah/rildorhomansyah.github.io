@@ -1,8 +1,23 @@
-STEAM GO
-Kebijakan Privasi (Privacy Policy)
-Aplikasi STEAM GO, layanan cuci kendaraan panggilan.
-
-Penyelenggara layanan: STEAM GO (Steam Salju Maju Lancar), layanan cuci kendaraan panggilan. Kebijakan ini menjelaskan data apa yang dikumpulkan aplikasi STEAM GO, untuk apa digunakan, dan hak Anda atas data tersebut.
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><title>Kebijakan Privasi (Privacy Policy) STEAM GO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Kebijakan Privasi aplikasi STEAM GO, layanan cuci kendaraan panggilan.">
+<meta name="theme-color" content="#000000">
+<style>
+body{margin:0;background:#000;color:#f4f4f4;font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+header img{width:56px;height:56px;border-radius:50%;object-fit:cover}
+header b{font-size:20px}
+h1{font-size:26px;margin:12px 0 4px}h2{font-size:20px;color:#FFD400;margin:32px 0 8px}
+a{color:#FFD400}.m{color:#9b9b9b;font-size:14px}
+#isi{white-space:pre-wrap;word-wrap:break-word}
+.btn{display:inline-block;background:#FFD400;color:#000;font-weight:800;text-decoration:none;padding:14px 18px;border-radius:14px;margin:8px 0}
+</style></head><body><main>
+<header><img src="https://babjrsvofmhfpmmtmxhn.supabase.co/storage/v1/object/public/assets/logo.png" alt="STEAM GO" onerror="this.style.display='none'"><b>STEAM GO</b></header>
+<h1>Kebijakan Privasi (Privacy Policy)</h1>
+<p class="m" id="tgl">Aplikasi STEAM GO, layanan cuci kendaraan panggilan.</p>
+<div id="isi">Penyelenggara layanan: STEAM GO (Steam Salju Maju Lancar), layanan cuci kendaraan panggilan. Kebijakan ini menjelaskan data apa yang dikumpulkan aplikasi STEAM GO, untuk apa digunakan, dan hak Anda atas data tersebut.
 
 1. DATA YANG KAMI KUMPULKAN
 - Data akun: nama lengkap, alamat email, dan nomor WhatsApp. Kata sandi dikelola oleh layanan autentikasi dan tidak dapat kami lihat.
@@ -39,9 +54,20 @@ Layanan ini tidak ditujukan untuk anak-anak. Jika Anda mengetahui anak mendaftar
 Kebijakan ini dapat diperbarui sewaktu-waktu. Tanggal pembaruan terakhir tertera di bagian atas halaman ini.
 
 9. KONTAK
-Hubungi layanan pelanggan STEAM GO melalui WhatsApp. Nomornya tertera di bagian bawah halaman ini dan di dalam aplikasi.
-Penghapusan akun dan data
-Anda dapat meminta penghapusan akun STEAM GO beserta data yang terkait tanpa perlu membuka aplikasi. Ketuk tombol di bawah untuk mengirim permintaan ke layanan pelanggan melalui WhatsApp, lalu sebutkan email yang terdaftar. Kami akan memverifikasi permintaan, lalu menghapus akun dan datanya. Catatan transaksi tertentu dapat kami simpan bila diwajibkan hukum.
-
-
-Kembali ke aplikasi STEAM GO
+Hubungi layanan pelanggan STEAM GO melalui WhatsApp. Nomornya tertera di bagian bawah halaman ini dan di dalam aplikasi.</div>
+<h2 id="hapus-akun">Penghapusan akun dan data</h2>
+<p>Anda dapat meminta penghapusan akun STEAM GO beserta data yang terkait tanpa perlu membuka aplikasi. Ketuk tombol di bawah untuk mengirim permintaan ke layanan pelanggan melalui WhatsApp, lalu sebutkan email yang terdaftar. Kami akan memverifikasi permintaan, lalu menghapus akun dan datanya. Catatan transaksi tertentu dapat kami simpan bila diwajibkan hukum.</p>
+<p><a class="btn" id="wa" href="#" style="display:none">Ajukan penghapusan akun lewat WhatsApp</a></p>
+<p class="m" id="kontak"></p>
+<p><a href="https://rildorhomansyah.github.io/steamgo/">Kembali ke aplikasi STEAM GO</a></p>
+</main>
+<script>
+const SB='https://babjrsvofmhfpmmtmxhn.supabase.co',K='sb_publishable_MyL92l-jL9jGOUKeex5OHg_UlLOrxJ7',$=s=>document.querySelector(s);
+fetch(SB+'/rest/v1/settings?select=key,value,updated_at&key=in.(privacy,cs_whatsapp)',{headers:{apikey:K}})
+.then(r=>r.ok?r.json():Promise.reject())
+.then(rows=>{const m={};rows.forEach(r=>m[r.key]=r);
+ if(m.privacy&&m.privacy.value){$('#isi').textContent=m.privacy.value;$('#tgl').textContent='Terakhir diperbarui: '+new Date(m.privacy.updated_at).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}
+ const n=m.cs_whatsapp&&String(m.cs_whatsapp.value||'').replace(/\D/g,'');
+ if(n){$('#kontak').textContent='Kontak layanan pelanggan (WhatsApp): +'+n;const a=$('#wa');a.href='https://wa.me/'+n+'?text='+encodeURIComponent('Halo STEAM GO, saya ingin menghapus akun dan data saya. Email terdaftar: ');a.style.display='inline-block'}})
+.catch(()=>{});
+</script></body></html>
