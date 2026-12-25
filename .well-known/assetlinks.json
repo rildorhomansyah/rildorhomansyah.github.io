@@ -1,8 +1,9 @@
-[{
+    },
+    {
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
-        "package_name": "io.github.rildorhomansyah.twa",
-        "sha256_cert_fingerprints": ["2B:AF:E8:59:96:E4:0D:50:75:94:22:5F:84:2A:02:B3:B7:CE:AC:6F:93:F0:EC:AF:F8:70:CA:55:71:8E:03:C2"]
+        "package_name": "id.steamgo.app",
+        "sha256_cert_fingerprints": ["99:55:7A:4E:F7:39:7A:8F:41:CE:D0:62:A1:80:F0:55:DB:17:BF:AF:A5:B3:2F:68:3A:4A:72:FB:E1:21:D7:63"]
       }
     }]
